@@ -4,13 +4,13 @@ This document follows the [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Overview
 
-This upgrade cycle covers 13 changes spanning consensus/network stability, ledger performance, the smart contract (V8) engine, and one API change. 11 of the 13 have been progressively rolled out to **Testnet** (Chain 1.0.3 → 1.1.5) and consolidated into a single **Mainnet** release (Chain 1.0.3). The remaining 2 are still pending Testnet release.
+This upgrade cycle covers 13 changes spanning consensus/network stability, ledger performance, the smart contract (V8) engine, and one API change. 11 of the 13 have been progressively rolled out to **Testnet** (Chain 1.0.3 → 1.1.5). Of those, only **#1** and **#11** have been carried into the **Mainnet** release (Chain 1.0.3) — #2–#10 remain Testnet-only for now.
 
 ## Action Required
 
-- **Mainnet node operators:** upgrade to **Chain Version 1.0.3 (Ledger 2002)** — activated **2026-08-04**. This is the minimum supported version going forward.
+- **Mainnet node operators:** upgrade to **Chain Version 1.0.3 (Ledger 2002)** — activated **2026-08-04**. This release includes only #1 (transaction queue limits) and #11 (V8 engine hardening); #2–#10 have not been promoted to Mainnet yet.
 - **Testnet node operators:** upgrade to **Chain Version 1.1.5 (Ledger 1014)** — the latest activated Testnet version, as of **2026-07-24**.
-- **Smart contract authors:** review the Security entry below (#11) — the V8 engine's global `intl` and `Function` constructor are removed as of the latest gated Testnet version; contracts relying on either will fail to compile/execute.
+- **Smart contract authors:** review the Security entry below (#11) — the V8 engine's global `intl` and `Function` constructor are removed on both Testnet (1.1.5) and Mainnet (1.0.3); contracts relying on either will fail to compile/execute.
 
 ## Upgrade Schedule
 
@@ -36,7 +36,7 @@ This upgrade cycle covers 13 changes spanning consensus/network stability, ledge
 |----------------|-----------------|---------------|
 | 1.0.3 | 2002 | 2026-08-04 |
 
-_Mainnet 1.0.3 consolidates all Testnet changes through 1.1.5 (#1–#11 below). #12 and #13 are not yet on either network._
+_Mainnet 1.0.3 includes only #1 and #11 from the Testnet changes below. #2–#10 are Testnet-only. #12 and #13 are not yet on either network._
 
 ## Changelog
 
@@ -50,7 +50,7 @@ _Mainnet 1.0.3 consolidates all Testnet changes through 1.1.5 (#1–#11 below). 
 
 ---
 
-### Testnet [1.1.5] (Ledger 1014) — 2026-07-24
+### Testnet [1.1.5] (Ledger 1014) — 2026-07-24 · _Also on Mainnet 1.0.3_
 
 #### Security
 - **#11** — Harden the V8 smart contract engine:
@@ -139,7 +139,7 @@ _Mainnet 1.0.3 consolidates all Testnet changes through 1.1.5 (#1–#11 below). 
 
   _PIC: Bubi_
 
-### Testnet [1.0.3] (Ledger 1002) — 2025-10-24
+### Testnet [1.0.3] (Ledger 1002) — 2025-10-24 · _Also on Mainnet 1.0.3_
 
 #### Changed
 - **#1** — Tune transaction queue limits:
@@ -153,23 +153,10 @@ _Mainnet 1.0.3 consolidates all Testnet changes through 1.1.5 (#1–#11 below). 
 
 ### Mainnet [1.0.3] (Ledger 2002) — 2026-08-04
 
-Consolidates Testnet #1–#11 above (Chain 1.0.3 → 1.1.5). See each entry's description for full detail.
-
-#### Added
-- #10 — Smart contract int64/int256, bitwise op, and Dilithium3 (PQC) support
+Includes only #1 and #11 from the Testnet changes above. #2–#10 are Testnet-only and have not been promoted to Mainnet.
 
 #### Changed
-- #1 — Transaction queue limit tuning
-- #2 — Consensus timeout tuning
-- #3 — Transaction cache lifecycle improvements
-- #4 — Ledger sync and DB access performance improvements
-- #6 — V8 engine / `CallContract` calling logic adjustment
-- #9 — `/getAccount` API metadata removed
-
-#### Fixed
-- #5 — Restored mutex lock operations for block execution
-- #7 — Contract query initialization error
-- #8 — Contract query initialization error (recompile)
+- #1 — Transaction queue limit tuning (originally Testnet 1.0.3)
 
 #### Security
-- #11 — V8 engine hardening (`intl` and `Function` constructor removed, locale-sensitive prototypes disabled)
+- #11 — V8 engine hardening — `intl` and `Function` constructor removed, locale-sensitive prototypes disabled (originally Testnet 1.1.5)
